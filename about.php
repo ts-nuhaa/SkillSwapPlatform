@@ -1,0 +1,24 @@
+<?php
+$title = "About us";
+require "header.php";
+?>
+
+$devs = [
+    ["DevPhoto" => "img/a.jpg", "DevPos" => "Scenario & Data", "FirstName" => "Ali", "LastName" => "Ahmad"],
+];
+foreach ($devs as $row) { ... }
+
+<h1>About Us</h1>
+
+<ul class="devList">
+    <?php while ($row = $result->fetch_assoc()) { ?>
+        <li class="dev">
+            <img src="<?php echo htmlspecialchars($row["DevPhoto"]); ?>" alt="devPhoto">
+            <h3><?php echo htmlspecialchars($row["DevPos"]); ?></h3>
+            <p style="font-size: smaller;"><?php echo htmlspecialchars($row["FirstName"] . " " . $row["LastName"]); ?></p>
+        </li>
+    <?php } ?>
+</ul>
+
+<?php require "footer.php"; ?>
+
