@@ -1,5 +1,5 @@
 <footer>
-    <p>&copy; <?php echo date("Y"); ?> BIIT1301 Project</p>
+    <p>&copy; <?php echo date("Y"); ?> SkillSwap Platform</p>
 </footer>
 </body>
 </html>

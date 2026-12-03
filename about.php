@@ -1,16 +1,14 @@
 <?php
 $title = "About us";
 require "header.php";
-?>
+require "db.php";
 
-$devs = [
-    ["DevPhoto" => "img/a.jpg", "DevPos" => "Scenario & Data", "FirstName" => "Ali", "LastName" => "Ahmad"],
-];
-foreach ($devs as $row) { ... }
+$result = $conn->query("SELECT DevPhoto, DevPos, FirstName, LastName FROM developers");
+?>
 
 <h1>About Us</h1>
 
-<ul class="devList">
+<ul class="dev-list">
     <?php while ($row = $result->fetch_assoc()) { ?>
         <li class="dev">
             <img src="<?php echo htmlspecialchars($row["DevPhoto"]); ?>" alt="devPhoto">
@@ -21,4 +19,3 @@ foreach ($devs as $row) { ... }
 </ul>
 
 <?php require "footer.php"; ?>
-

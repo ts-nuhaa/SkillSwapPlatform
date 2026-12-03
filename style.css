@@ -1,0 +1,38 @@
+html {
+    background-color: whitesmoke;
+    padding: 20px;
+}
+
+* {
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+
+
+.signin-container {
+    padding: 20px;
+    border-radius: 40px;
+    box-shadow: gray 3px 3px 3px;
+    justify-content: center;
+}
+
+.devlist {
+    display:flex;
+    flex-direction: column;
+    margin-left: 0px;
+}
+
+.dev-list li {
+    list-style-type: none;
+    padding: 10px;
+    box-shadow: gray 3px 3px 3px;
+    border-radius: 30px;
+    width: 300px;
+    margin-bottom: 20px;
+
+}
+
+.dev-list li img {
+    width: 90%;
+    border-radius: 30px;
+}

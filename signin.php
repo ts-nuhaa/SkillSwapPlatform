@@ -1,0 +1,78 @@
+<?php
+session_start();
+$title = "Sign In";
+require "db.php";
+
+$errors = [];
+$email = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
+
+    if (empty($email)) {
+        $errors[] = "Please enter your email address.";
+    } 
+    
+    if (empty($password)) {
+        $errors[] = "Please enter your password.";
+    }
+    
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "Please enter a valid email address.";
+    }
+
+    if (empty($errors)) {
+        $stmt = $conn->prepare("SELECT id, name, password FROM users WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $user = $stmt->get_result()->fetch_assoc();
+
+        if ($user && password_verify($password, $user["password"])) {
+            session_regenerate_id(true);
+            $_SESSION["user_id"] = $user["id"];
+            $_SESSION["user_name"] = $user["name"];
+
+            header("Location: home.php");
+            exit();
+        } else {
+            $errors[] = "Incorrect email or password.";
+        }
+    }
+}
+
+require "header.php";
+?>
+
+<div class="signin-container">
+    <h2>Sign in</h2>
+    <?php if (isset($_GET['registered'])) { ?>
+        <p class="success-msg">Account created. Please sign in.</p>
+    <?php } ?>
+
+    <?php if (!empty($errors)) { ?>
+        <ul class="error-msg">
+                <?php foreach ($errors as $error) { ?>
+                    <li><?php echo htmlspecialchars($error); ?></li>
+                <?php } ?>
+        </ul>
+    <?php } ?>
+
+    <ul>
+        <form method="POST" action="signin.php" class="signin-form">
+            <li>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required>
+            </li>
+            <li>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </li>
+            <button type="submit">Sign In</button>
+        </form>
+    </ul>
+
+    <p>Don't have an account? <a href="register.php">Register</a></p>
+</div>
+
+<?php require "footer.php"; ?>
