@@ -40,6 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 //html starts here
 
+require "db.php";
 require "header.php";
 ?>
 
@@ -53,21 +54,30 @@ require "header.php";
     </ul>
 <?php } ?>
 
-<form method="post" action="register.php" class="authForm">
-    <label for="name">Name</label>
-    <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($name); ?>" required>
+<ul>
+    <form method="post" action="register.php" class="authForm">
+        <li>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($name); ?>" required>
+        </li>
 
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required>
+        <li>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required>
+        </li>
+        
+        <li>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" minlength="6" required>
+        </li>
 
-    <label for="password">Password</label>
-    <input type="password" id="password" name="password" minlength="6" required>
-
-    <label for="confirmPass">Confirm password</label>
-    <input type="password" id="confirmPass" name="confirmPass" minlength="6" required>
-
-    <button type="submit">Register</button>
-</form>
+        <li>
+            <label for="confirmPass">Confirm password</label>
+            <input type="password" id="confirmPass" name="confirmPass" minlength="6" required>
+        </li>
+        <button type="submit">Register</button>
+    </form>
+</ul>
 
 <a href="signin.php" class="signinReg">Already have an account?</a>
 
