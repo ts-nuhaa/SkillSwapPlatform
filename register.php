@@ -41,44 +41,47 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 //html starts here
 
 require "db.php";
-require "header.php";
+require "header2.php";
 ?>
+<div class="container">
+    <h1 class="home">SkillSwap</h1>
 
-<h1>Create an account</h1>
+    <?php if (!empty($errors)) { ?>
+        <ul class="errors">
+            <?php foreach ($errors as $error) { ?>
+                <li><?php echo htmlspecialchars($error); ?></li>
+            <?php } ?>
+        </ul>
+    <?php } ?>
 
-<?php if (!empty($errors)) { ?>
-    <ul class="errors">
-        <?php foreach ($errors as $error) { ?>
-            <li><?php echo htmlspecialchars($error); ?></li>
-        <?php } ?>
-    </ul>
-<?php } ?>
+    <div class="form">
+        <ul>
+            <form method="POST" action="register.php" class="authForm">
+                <li>
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($name); ?>" required>
+                </li>
 
-<ul>
-    <form method="post" action="register.php" class="authForm">
-        <li>
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($name); ?>" required>
-        </li>
+                <li>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required>
+                </li>
+                
+                <li>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" minlength="6" required>
+                </li>
 
-        <li>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required>
-        </li>
-        
-        <li>
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" minlength="6" required>
-        </li>
+                <li>
+                    <label for="confirmPass">Confirm password</label>
+                    <input type="password" id="confirmPass" name="confirmPass" minlength="6" required>
+                </li>
+                <button type="submit">Register</button>
+            </form>
+        </ul>
 
-        <li>
-            <label for="confirmPass">Confirm password</label>
-            <input type="password" id="confirmPass" name="confirmPass" minlength="6" required>
-        </li>
-        <button type="submit">Register</button>
-    </form>
-</ul>
-
-<a href="signin.php" class="signinReg">Already have an account?</a>
+        <a href="signin.php" class="signinReg">Already have an account?</a>
+    </div>
+</div>
 
 <?php require "footer.php"; ?>

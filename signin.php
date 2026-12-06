@@ -41,38 +41,41 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-require "header.php";
+require "header2.php";
 ?>
 
-<div class="signin-container">
-    <h2>Sign in</h2>
-    <?php if (isset($_GET['registered'])) { ?>
-        <p class="success-msg">Account created. Please sign in.</p>
-    <?php } ?>
+<div class="container">
+    <h1 class="home">SkillSwap</h1>
+        
+        <?php if (isset($_GET['registered'])) { ?>
+            <p class="success-msg">Account created. Please sign in.</p>
+        <?php } ?>
 
-    <?php if (!empty($errors)) { ?>
-        <ul class="error-msg">
-                <?php foreach ($errors as $error) { ?>
-                    <li><?php echo htmlspecialchars($error); ?></li>
-                <?php } ?>
+        <?php if (!empty($errors)) { ?>
+            <ul class="error-msg">
+                    <?php foreach ($errors as $error) { ?>
+                        <li><?php echo htmlspecialchars($error); ?></li>
+                    <?php } ?>
+            </ul>
+        <?php } ?>
+    <div class="form">
+        <h2>Sign in</h2>
+        <ul>
+            <form method="POST" action="signin.php" class="authForm">
+                <li>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required>
+                </li>
+                <li>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </li>
+                <button type="submit">Sign In</button>
+            </form>
         </ul>
-    <?php } ?>
 
-    <ul>
-        <form method="POST" action="signin.php" class="signin-form">
-            <li>
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required>
-            </li>
-            <li>
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
-            </li>
-            <button type="submit">Sign In</button>
-        </form>
-    </ul>
-
-    <p>Don't have an account? <a href="register.php">Register</a></p>
+        <p>Don't have an account? <a href="register.php">Register</a></p>
+    </div>
 </div>
 
 <?php require "footer.php"; ?>
