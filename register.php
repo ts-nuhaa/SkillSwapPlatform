@@ -1,57 +1,55 @@
 <?php
 session_start();
+require_once "db.php";
 $title = "Register";
 
 $errors = [];
 $name = "";
 $email = "";
 
-//registration logics
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    //POST is to get input and "post" to database
     $name = trim($_POST["name"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $password = $_POST["password"] ?? "";
     $confirmPass = $_POST["confirmPass"] ?? "";
 
-    if ($name === "") {
-        $errors[] = "Please enter your name.";
-    }
-
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "Please enter a valid email.";
-    }
-
-    if (strlen($password) < 6) {
-        $errors[] = "Your password must be at least 6 characters.";
-    }
-
-    if ($password !== $confirmPass) {
-        $errors[] = "Password do not match.";
-    }
+    if ($name === "") $errors[] = "Please enter your name.";
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Please enter a valid email.";
+    if (strlen($password) < 6) $errors[] = "Your password must be at least 6 characters.";
+    if ($password !== $confirmPass) $errors[] = "Passwords do not match.";
 
     if (empty($errors)) {
-        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $stmt = $conn->prepare("SELECT user_id FROM Users WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
 
-        header("Location: signin.php?registered=1");
-        exit;
+        if ($stmt->get_result()->num_rows > 0) {
+            $errors[] = "This email is already registered.";
+        } else {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+
+            $stmt = $conn->prepare("INSERT INTO Members (full_name) VALUES (?)");
+            $stmt->bind_param("s", $name);
+            $stmt->execute();
+            $member_id = $conn->insert_id;
+
+            $stmt = $conn->prepare("INSERT INTO Users (email, pass, member_id) VALUES (?, ?, ?)");
+            $stmt->bind_param("ssi", $email, $hash, $member_id);
+            $stmt->execute();
+
+            header("Location: signin.php?registered=1");
+            exit;
+        }
     }
 }
 
-//html starts here
-
-require "db.php";
 require "header2.php";
 ?>
 <div class="container">
     <h1 class="home">SkillSwap</h1>
 
-    <?php if (!empty($errors)) { ?>
-        <ul class="errors">
-            <?php foreach ($errors as $error) { ?>
-                <li><?php echo htmlspecialchars($error); ?></li>
-            <?php } ?>
-        </ul>
+    <?php foreach ($errors as $error) { ?>
+        <p class="errors"><?php echo htmlspecialchars($error); ?></p>
     <?php } ?>
 
     <div class="form">

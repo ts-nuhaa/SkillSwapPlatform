@@ -8,7 +8,7 @@ $email = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST["email"] ?? "");
-    $password = $_POST["password"] ?? "";
+    $password = $_POST["pass"] ?? "";
 
     if (empty($email)) {
         $errors[] = "Please enter your email address.";
@@ -23,17 +23,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (empty($errors)) {
-        $stmt = $conn->prepare("SELECT id, name, password FROM users WHERE email = ?");
+        $stmt = $conn->prepare("
+        SELECT u.user_id, u.pass, u.u_role, m.full_name
+        FROM Users u LEFT JOIN Members m ON m.member_id = u.member_id
+        WHERE u.email = ?
+        ");
         $stmt->bind_param("s", $email);
         $stmt->execute();
         $user = $stmt->get_result()->fetch_assoc();
 
         if ($user && password_verify($password, $user["password"])) {
             session_regenerate_id(true);
-            $_SESSION["user_id"] = $user["id"];
-            $_SESSION["user_name"] = $user["name"];
+            $_SESSION["user_id"] = $user["user_id"];
+            $_SESSION["user_name"] = $user["full_name"];
 
-            header("Location: home.php");
+            header("Location: main.php");
             exit();
         } else {
             $errors[] = "Incorrect email or password.";
