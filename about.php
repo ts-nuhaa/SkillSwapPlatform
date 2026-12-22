@@ -11,7 +11,7 @@ $result = $conn->query("SELECT DevPhoto, DevPos, FirstName, LastName FROM develo
 <ul class="dev-list">
     <?php while ($row = $result->fetch_assoc()) { ?>
         <li class="dev">
-            <img src="<?php echo htmlspecialchars($row["DevPhoto"]); ?>" alt="devPhoto">
+            <img src="assets/<?php echo htmlspecialchars($row["DevPhoto"]); ?>" alt="<?php echo htmlspecialchars($row["FirstName"]); ?>" class="dev-photo">
             <h3><?php echo htmlspecialchars($row["DevPos"]); ?></h3>
             <p style="font-size: smaller;"><?php echo htmlspecialchars($row["FirstName"] . " " . $row["LastName"]); ?></p>
         </li>

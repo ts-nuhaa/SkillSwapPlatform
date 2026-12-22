@@ -27,6 +27,12 @@ body {
     color: black;
 }
 
+nav {
+    display: flex;
+    flex-direction: row;
+    box-shadow: 0 0 5px gray;
+}
+
 .container {
     width: 100%;
     height: 100%;
@@ -102,21 +108,21 @@ body {
 
 .devlist {
     display:flex;
-    flex-direction: column;
+    flex-direction: row;
     margin-left: 0px;
 }
 
-.dev-list li {
+.dev {
     list-style-type: none;
     padding: 10px;
     box-shadow: gray 3px 3px 3px;
     border-radius: 30px;
-    width: 300px;
+    width: 100px;
     margin-bottom: 20px;
 
 }
 
-.dev-list li img {
+.dev-photo {
     width: 90%;
     border-radius: 30px;
 }

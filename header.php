@@ -26,6 +26,7 @@ if (isset($_SESSION["user_id"])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $title; ?></title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/icon.png">
 
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap');
@@ -37,6 +38,7 @@ if (isset($_SESSION["user_id"])) {
     </header>
 
     <nav>
+        <a href="main.php">Home</a>
         <a href="about.php">About Us</a>
         <?php if (isset($_SESSION["user_id"])) { ?>
             <a href="profile.php"><img src="<?php echo htmlspecialchars($pfp); ?>" alt="Profile Picture" class="nav-profile-pic"></a>

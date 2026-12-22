@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION["user_id"])) {
-    header("Location: signin.php");
+    header("Location: main.php");
     exit;
 }
 require_once "db.php";
