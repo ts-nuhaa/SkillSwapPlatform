@@ -8,7 +8,7 @@ $email = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST["email"] ?? "");
-    $password = $_POST["pass"] ?? "";
+    $password = $_POST["password"] ?? "";
 
     if (empty($email)) {
         $errors[] = "Please enter your email address.";
@@ -23,16 +23,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (empty($errors)) {
-        $stmt = $conn->prepare("
-        SELECT u.user_id, u.pass, u.u_role, m.full_name
-        FROM Users u LEFT JOIN Members m ON m.member_id = u.member_id
-        WHERE u.email = ?
-        ");
+        $stmt = $conn->prepare("SELECT user_id, full_name, pass, u_role FROM Users WHERE email = ?");
         $stmt->bind_param("s", $email);
         $stmt->execute();
         $user = $stmt->get_result()->fetch_assoc();
 
-        if ($user && password_verify($password, $user["password"])) {
+        if ($user && password_verify($password, $user["pass"])) {
             session_regenerate_id(true);
             $_SESSION["user_id"] = $user["user_id"];
             $_SESSION["user_name"] = $user["full_name"];

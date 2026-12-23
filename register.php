@@ -26,8 +26,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if ($stmt->get_result()->num_rows > 0) {
             $errors[] = "This email is already registered.";
         } else {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
             $stmt = $conn->prepare("INSERT INTO Users (full_name, email, pass) VALUES (?, ?, ?)");
-            $stmt->bind_param("sss", $name, $email, $password);
+            $stmt->bind_param("sss", $name, $email, $hash);
             $stmt->execute();
 
             header("Location: signin.php?registered=1");

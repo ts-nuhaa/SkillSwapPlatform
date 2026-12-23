@@ -5,7 +5,7 @@
 }
 
 html {
-    background: src("assets/background.png") no-repeat center center fixed;
+    background: url("assets/background.png") no-repeat center center fixed;
     background-color: #f8fbfd;
     background-size: cover;
 }
@@ -17,6 +17,12 @@ html {
 body {
     padding-left: 100px;
     padding-right: 100px;
+    margin: 20px;
+    background-color: whitesmoke;
+    padding-bottom: 25px;
+    padding-top: 20px;
+    border-radius: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .home {
@@ -27,11 +33,17 @@ body {
     color: black;
 }
 
-nav {
-    display: flex;
-    flex-direction: row;
-    box-shadow: 0 0 5px gray;
+nav { flex-wrap: wrap; 
+    align-items: center; 
+    gap: 6px; 
+    padding: 12px 20px; 
+    background: white; 
+    border-radius: 15px; 
 }
+
+nav a { color: #172033; text-decoration: none; padding: 8px 12px; border-radius: 8px; }
+nav a:hover { background: #ffe5e5; }
+nav .join { margin-left: auto; font-weight: bold; color: #c00; }
 
 .container {
     width: 100%;
@@ -126,3 +138,16 @@ nav {
     width: 90%;
     border-radius: 30px;
 }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.toolbar input, .toolbar select, button, .btn { padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; }
+.btn { background: white; text-decoration: none; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,.2); overflow-wrap: anywhere; transition: transform .2s; }
+.cards .card:hover { transform: scale(1.04); }
+.available { color: green; font-weight: bold; }
+.busy { color: red; font-weight: bold; }
+.form-card { max-width: 500px; margin: 30px auto; }
+.form-card label { display: block; margin-bottom: 10px; }
+.form-card input[type=text], .form-card input[type=url], .form-card textarea, .form-card select { display: block; width: 100%; box-sizing: border-box; padding: 8px; }
+@media (max-width: 700px) { body { padding: 0 12px; } }
