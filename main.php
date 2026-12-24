@@ -30,10 +30,10 @@ $avail = $_GET["avail"] ?? "";
 $sort = $_GET["sort"] ?? "newest";
 
 $sql = "SELECT s.*, c.category_name, u.full_name, u.email
-    FROM Skills s
-    JOIN Category c ON c.category_id = s.category_id
-    JOIN Members m ON m.member_id = s.member_id
-    JOIN Users u ON u.user_id = m.user_id";
+        FROM Skills s
+        JOIN Category c ON c.category_id = s.category_id
+        JOIN Members m ON m.member_id = s.member_id
+        JOIN Users u ON u.user_id = m.user_id";
 
 // ===== TEAMMATE: SQL FUNCTIONS FOR SEARCH, FILTER, SORT =====
 // Use $search, $category, $avail, $sort to build on $sql
@@ -73,10 +73,10 @@ require "header.php";
         <div class="card">
             <h3><?= e($s["skill_name"]) ?></h3>
             <ul>
-                <li>Member: <?= e($s["full_name"]) ?></li>
+                <li><?= e($s["full_name"]) ?></li>
                 <li>Category: <?= e($s["category_name"]) ?></li>
                 <li>Description: <?= e($s["skill_desc"]) ?></li>
-                <li>Status: <span class="<?= $s["skills_avail"] === "Available" ? "available" : "busy" ?>"><?= e($s["skills_avail"]) ?></span></li>
+                <li><span class="<?= $s["skills_avail"] === "Available" ? "available" : "busy" ?>"><?= e($s["skills_avail"]) ?></span></li>
                 <?php if ($s["show_email"]) { ?>
                     <li>Email: <a href="mailto:<?= e($s["email"]) ?>"><?= e($s["email"]) ?></a></li>
                 <?php } ?>

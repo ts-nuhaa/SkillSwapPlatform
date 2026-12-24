@@ -23,7 +23,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (empty($errors)) {
-        $stmt = $conn->prepare("SELECT user_id, full_name, pass, u_role FROM Users WHERE email = ?");
+        $stmt = $conn->prepare("SELECT user_id, full_name, pass, u_role 
+                                FROM Users 
+                                WHERE email = ?");
+                                
         $stmt->bind_param("s", $email);
         $stmt->execute();
         $user = $stmt->get_result()->fetch_assoc();

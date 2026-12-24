@@ -50,7 +50,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $msg = "Update procedure not added yet.";
     } else {
         $stmt = $conn->prepare("INSERT INTO Skills (member_id, category_id, skill_name, skill_desc, contact_link, show_email, skills_avail)
-            VALUES (?, ?, ?, ?, ?, ?, ?)");
+                                VALUES (?, ?, ?, ?, ?, ?, ?)");
+
         $stmt->bind_param("iisssis", $memberId, $cat, $name, $desc, $link, $showEmail, $avail);
         $stmt->execute();
         header("Location: main.php");
@@ -58,7 +59,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-$categories = $conn->query("SELECT category_id, category_name FROM Category ORDER BY category_name");
+$categories = $conn->query("SELECT category_id, category_name  
+                            FROM Category ORDER BY category_name");
+
 $title = $id ? "Edit skill" : "Add skill";
 require "header.php";
 ?>
