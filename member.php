@@ -13,7 +13,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->bind_param("i", $userId);
     $stmt->execute();
 
-    $stmt = $conn->prepare("UPDATE Users SET u_role = 'member' WHERE user_id = ?");
+    $stmt = $conn->prepare("UPDATE Users 
+                            SET u_role = 'member' 
+                            WHERE user_id = ?");
     $stmt->bind_param("i", $userId);
     $stmt->execute();
 
