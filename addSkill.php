@@ -1,4 +1,4 @@
-<?php
+<!-- <?php
 session_start();
 require_once "db.php";
 function e($s) { return htmlspecialchars((string)$s); }
@@ -9,6 +9,7 @@ $stmt = $conn->prepare("SELECT member_id FROM Members WHERE user_id = ?");
 $stmt->bind_param("i", $userId);
 $stmt->execute();
 $member = $stmt->get_result()->fetch_assoc();
+
 if (!$member) {
     header("Location: main.php");
     exit;
@@ -50,7 +51,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $msg = "Update procedure not added yet.";
     } else {
         $stmt = $conn->prepare("INSERT INTO Skills (member_id, category_id, skill_name, skill_desc, contact_link, show_email, skills_avail)
-            VALUES (?, ?, ?, ?, ?, ?, ?)");
+                                VALUES (?, ?, ?, ?, ?, ?, ?)");
+
         $stmt->bind_param("iisssis", $memberId, $cat, $name, $desc, $link, $showEmail, $avail);
         $stmt->execute();
         header("Location: main.php");
@@ -58,7 +60,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-$categories = $conn->query("SELECT category_id, category_name FROM Category ORDER BY category_name");
+$categories = $conn->query("SELECT category_id, category_name  
+                            FROM Category ORDER BY category_name");
+
 $title = $id ? "Edit skill" : "Add skill";
 require "header.php";
 ?>
@@ -86,4 +90,4 @@ require "header.php";
         <a href="main.php">Cancel</a>
     </form>
 </div>
-<?php require "footer.php"; ?>
+<?php require "footer.php"; ?> -->

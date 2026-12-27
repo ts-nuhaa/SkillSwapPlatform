@@ -36,7 +36,9 @@ $pfp = "images/default.png";
 
         <?php if (isset($_SESSION["user_id"])) {
             require_once "db.php";
-            $navStmt = $conn->prepare("SELECT member_id FROM Members WHERE user_id = ?");
+            $navStmt = $conn->prepare("SELECT member_id 
+                                        FROM Members 
+                                        WHERE user_id = ?");
             $navStmt->bind_param("i", $_SESSION["user_id"]);
             $navStmt->execute();
             if ($navStmt->get_result()->num_rows === 0) { ?>

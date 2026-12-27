@@ -31,6 +31,7 @@ require "header.php";
 
 <div class="skills-container">
     <h2>Skills</h2>
+    
     <?php
     $stmt = $conn->prepare("SELECT skill_name FROM skills WHERE user_id = ?");
     $stmt->bind_param("i", $profile_id);

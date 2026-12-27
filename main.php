@@ -5,43 +5,38 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 require_once "db.php";
+require_once "features.php";
 function e($s) { return htmlspecialchars((string)$s); }
 
-// Is this user a member?
+//member or not
 $stmt = $conn->prepare("SELECT member_id FROM Members WHERE user_id = ?");
 $stmt->bind_param("i", $_SESSION["user_id"]);
 $stmt->execute();
 $memberId = (int)($stmt->get_result()->fetch_assoc()["member_id"] ?? 0);
 
-// Delete own skill
+//delete skill
 $msg = "";
 if ($_SERVER["REQUEST_METHOD"] === "POST" && $memberId) {
     $skillId = (int)($_POST["delete_id"] ?? 0);
-    // ===== TEAMMATE: DELETE PROCEDURE (pass $skillId and $memberId) =====
 
-    // ====================================================================
-    $msg = "Delete procedure not added yet.";
+    $stmt = $conn->prepare("CALL delete_skill(?,?)");
+    $stmt->bind_param("ii", $skillId, $memberId);
+    $stmt->execute();
+
+    header("Location: main.php");
+    exit;
 }
 
-// Search, filter and sort values from the form
-$search = trim($_GET["search"] ?? "");
+// search filter sort
+// search filter sort
+$search   = trim($_GET["search"] ?? "");
 $category = (int)($_GET["category"] ?? 0);
-$avail = $_GET["avail"] ?? "";
-$sort = $_GET["sort"] ?? "newest";
+$avail    = $_GET["avail"] ?? "";
+$sort     = $_GET["sort"] ?? "newest";
 
-$sql = "SELECT s.*, c.category_name, u.full_name, u.email
-    FROM Skills s
-    JOIN Category c ON c.category_id = s.category_id
-    JOIN Members m ON m.member_id = s.member_id
-    JOIN Users u ON u.user_id = m.user_id";
-
-// ===== TEAMMATE: SQL FUNCTIONS FOR SEARCH, FILTER, SORT =====
-// Use $search, $category, $avail, $sort to build on $sql
-
-// ============================================================
-
-$skills = $conn->query($sql);
-$categories = $conn->query("SELECT category_id, category_name FROM Category ORDER BY category_name");
+$skills     = search_skills($conn, $search, $category, $avail, $sort);
+$total      = count_skills($conn, $search, $category, $avail);
+$categories = list_categories($conn);
 
 $title = "Home";
 require "header.php";
@@ -60,12 +55,7 @@ require "header.php";
         <option <?= $avail === "Available" ? "selected" : "" ?>>Available</option>
         <option <?= $avail === "Busy" ? "selected" : "" ?>>Busy</option>
     </select>
-    <select name="sort" onchange="this.form.submit()">
-        <option value="newest">Newest</option>
-        <option value="name" <?= $sort === "name" ? "selected" : "" ?>>Skill name A-Z</option>
-    </select>
-    <?php if ($memberId) { ?><a href="addSkill.php" class="btn">+ Add skill</a><?php } ?>
-</form>
+    <?php if ($memberId) { ?><a href="features.php?add=1" class="btn">+ Add skill</a><?php } ?>
 <p><?= e($msg) ?></p>
 
 <div class="cards">
@@ -73,10 +63,10 @@ require "header.php";
         <div class="card">
             <h3><?= e($s["skill_name"]) ?></h3>
             <ul>
-                <li>Member: <?= e($s["full_name"]) ?></li>
+                <li><?= e($s["full_name"]) ?></li>
                 <li>Category: <?= e($s["category_name"]) ?></li>
                 <li>Description: <?= e($s["skill_desc"]) ?></li>
-                <li>Status: <span class="<?= $s["skills_avail"] === "Available" ? "available" : "busy" ?>"><?= e($s["skills_avail"]) ?></span></li>
+                <li><span class="<?= $s["skills_avail"] === "Available" ? "available" : "busy" ?>"><?= e($s["skills_avail"]) ?></span></li>
                 <?php if ($s["show_email"]) { ?>
                     <li>Email: <a href="mailto:<?= e($s["email"]) ?>"><?= e($s["email"]) ?></a></li>
                 <?php } ?>
@@ -84,12 +74,7 @@ require "header.php";
                     <li><a href="<?= e($s["contact_link"]) ?>" target="_blank" rel="noopener">Contact me</a></li>
                 <?php } ?>
             </ul>
-            <?php if ((int)$s["member_id"] === $memberId) { ?>
-                <a href="addSkill.php?id=<?= (int)$s["skill_id"] ?>">Edit</a>
-                <form method="POST" onsubmit="return confirm('Delete this skill?');">
-                    <button name="delete_id" value="<?= (int)$s["skill_id"] ?>">Delete</button>
-                </form>
-            <?php } ?>
+            <a href="features.php?edit=<?= (int)$s["skill_id"] ?>">Edit</a>
         </div>
     <?php } ?>
 </div>
